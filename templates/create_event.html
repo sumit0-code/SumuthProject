@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-secondary text-white">
+                <h4>{{ legend }}</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Event Title</label>
+                        <input type="text" class="form-control" id="title" name="title"
+                            value="{{ event.title if event else '' }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" id="description" name="description" rows="3"
+                            required>{{ event.description if event else '' }}</textarea>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="date_time" class="form-label">Date & Time</label>
+                            {# Note: datetime-local needs YYYY-MM-DDTHH:MM #}
+                            <input type="datetime-local" class="form-control" id="date_time" name="date_time"
+                                value="{{ event.date_time.strftime('%Y-%m-%dT%H:%M') if event else '' }}" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="venue" class="form-label">Venue</label>
+                            <input type="text" class="form-control" id="venue" name="venue"
+                                value="{{ event.venue if event else '' }}" required>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="category" class="form-label">Category</label>
+                            <select class="form-control" id="category" name="category">
+                                <option value="Workshop" {{ 'selected' if event and event.category=='Workshop' }}>
+                                    Workshop</option>
+                                <option value="Seminar" {{ 'selected' if event and event.category=='Seminar' }}>Seminar
+                                </option>
+                                <option value="Cultural" {{ 'selected' if event and event.category=='Cultural' }}>
+                                    Cultural</option>
+                                <option value="Sports" {{ 'selected' if event and event.category=='Sports' }}>Sports
+                                </option>
+                                <option value="Tech" {{ 'selected' if event and event.category=='Tech' }}>Tech</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="max_participants" class="form-label">Max Participants</label>
+                            <input type="number" class="form-control" id="max_participants" name="max_participants"
+                                value="{{ event.max_participants if event else '100' }}" required>
+                        </div>
+                    </div>
+
+                    {% if event %}
+                    <div class="mb-3">
+                        <label for="status" class="form-label">Status</label>
+                        <select class="form-control" id="status" name="status">
+                            <option value="open" {{ 'selected' if event.status=='open' }}>Open</option>
+                            <option value="closed" {{ 'selected' if event.status=='closed' }}>Closed</option>
+                            <option value="cancelled" {{ 'selected' if event.status=='cancelled' }}>Cancelled</option>
+                        </select>
+                    </div>
+                    {% endif %}
+
+                    <button type="submit" class="btn btn-primary">{{ 'Update Event' if event else 'Create Event'
+                        }}</button>
+                    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="jumbotron p-5 mb-4 bg-light rounded-3">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold">Welcome to College Events</h1>
+        <p class="col-md-8 fs-4">Discover and participate in the latest events happening around campus. Join workshops,
+            seminars, and cultural fests!</p>
+        <a class="btn btn-primary btn-lg" href="{{ url_for('events') }}" role="button">View All Events</a>
+        {% if not current_user.is_authenticated %}
+        <a class="btn btn-secondary btn-lg" href="{{ url_for('register') }}" role="button">Sign Up Now</a>
+        {% endif %}
+    </div>
+</div>
+
+<h3 class="mb-3">Upcoming Events</h3>
+<div class="row">
+    {% for event in events %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ event.title }}</h5>
+                <h6 class="card-subtitle mb-2 text-muted">{{ event.date_time.strftime('%Y-%m-%d %H:%M') }}</h6>
+                <p class="card-text">{{ event.description[:100] }}...</p>
+                <span class="badge bg-info text-dark">{{ event.category }}</span>
+            </div>
+            <div class="card-footer">
+                <a href="{{ url_for('event_detail', event_id=event.id) }}" class="btn btn-sm btn-outline-primary">View
+                    Details</a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12">
+        <p>No upcoming events at the moment.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
